@@ -1,0 +1,42 @@
+[
+    {
+        "id": 1,
+        "nama": "Ayam Penyet",
+        "harga": 18000,
+        "emoji": "🍗",
+        "foto": "foto/Ayam penyet.jpg",
+        "deskripsi": "Ayam goreng penyet gurih disajikan dengan lalapan"
+    },
+    {
+        "id": 2,
+        "nama": "Ayam Geprek",
+        "harga": 18000,
+        "emoji": "🌶️",
+        "foto": "foto/Ayam Geprek.jpg",
+        "deskripsi": "Ayam goreng tepung renyah digeprek dengan cabai segar"
+    },
+    {
+        "id": 3,
+        "nama": "Tempe Goreng",
+        "harga": 2000,
+        "emoji": "🟫",
+        "foto": "foto/tempe.jpg",
+        "deskripsi": "Tempe goreng bumbu ketumbar isi 1 pcs"
+    },  
+    {
+        "id": 4,
+        "nama": "Tahu Goreng",
+        "harga": 2000,
+        "emoji": "⬜",
+        "foto": "foto/tahu.jpg",
+        "deskripsi": "Tahu goreng lembut gurih isi 1 pcs"
+    },
+    {
+        "id": 5,
+        "nama": "Kol Goreng",
+        "harga": 3000,
+        "emoji": "🥬",
+        "foto": "foto/kol goreng.jpg",
+        "deskripsi": "Kol goreng renyah pelengkap hidangan"
+    }
+]

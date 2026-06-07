@@ -1,0 +1,303 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Warung HK — Pesan Sekarang</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+
+    <style>
+        .my-num {
+            background: var(--accent) !important;
+            color: #fff !important;
+            border-color: var(--accent) !important;
+        }
+
+        .alert-siap {
+            background: var(--success-bg);
+            color: var(--success);
+            border: 1px solid #86efac;
+            border-radius: 12px;
+            padding: 10px 14px;
+            font-size: 13px;
+            font-weight: 500;
+        }
+
+        .alert-dimasak {
+            background: var(--warning-bg);
+            color: var(--warning-text);
+            border-radius: 12px;
+            padding: 10px 14px;
+            font-size: 13px;
+            font-weight: 500;
+        }
+
+        .stat-pill {
+            background: #fff;
+            border: 1px solid var(--border-color);
+            border-radius: 99px;
+            padding: 6px 14px;
+            font-size: 12px;
+            color: var(--ink);
+            font-weight: 500;
+        }
+
+        .poll-indicator {
+            display: flex;
+            align-items: center;
+            gap: 6px;
+            font-size: 11px;
+            color: var(--ink-soft);
+        }
+
+        /* Desktop order summary panel */
+        .order-summary-title {
+            font-family: 'Sora',sans-serif;
+            font-weight: 700;
+            font-size: 18px;
+            color: var(--ink);
+            margin-bottom: 16px;
+        }
+
+        .order-item-row {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 8px 0;
+            border-bottom: 1px solid var(--border-color);
+            font-size: 13px;
+        }
+
+        .order-total-row {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 12px 0 0;
+            font-weight: 700;
+            font-size: 16px;
+        }
+
+        .empty-cart {
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            color: var(--ink-soft);
+            font-size: 13px;
+            gap: 8px;
+            padding: 40px 0;
+        }
+
+            .empty-cart .icon {
+                font-size: 40px;
+            }
+
+        /* Desktop queue panel */
+        .panel-section {
+            margin-bottom: 20px;
+        }
+
+        .panel-label {
+            font-size: 11px;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: .06em;
+            color: var(--ink-soft);
+            margin-bottom: 8px;
+        }
+
+        /* Scroll area in right panel */
+        .order-items-scroll {
+            flex: 1;
+            overflow-y: auto;
+            margin-bottom: 12px;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="toast-wk px-4 py-2 rounded-pill shadow" id="toast"></div>
+
+    <nav class="buyer-navbar">
+        <span class="brand fs-5">Warung<span style="color:var(--ink)"> HK</span></span>
+        <div class="d-flex align-items-center gap-2">
+            <span id="ajax-badge" class="d-none" style="font-size:10px;background:var(--success-bg);color:var(--success);padding:3px 8px;border-radius:99px;font-weight:600;">✓ Server</span>
+            <button class="btn btn-sm btn-light border rounded-pill d-md-none" onclick="showPage('antrian-buyer')" style="font-size:12px">
+                <i class="bi bi-list-ol me-1"></i>Antrian
+            </button>
+            <a href="admin.html" class="btn btn-sm btn-light border rounded-pill d-none d-md-inline-flex align-items-center gap-1" style="font-size:12px">
+                <i class="bi bi-person-gear"></i> Admin
+            </a>
+        </div>
+    </nav>
+
+    <div class="buyer-wrap">
+
+        <div class="d-md-none">
+
+            <div class="page active buyer-body" id="page-menu">
+                <div class="bg-white p-3 rounded-4 mb-3" style="border:1px solid var(--border-color)">
+                    <h1 class="h5 fw-bold mb-0" style="font-family:'Sora',sans-serif;">Menu Hari Ini 🍽️</h1>
+                    <p class="small mb-0" style="color:var(--ink-soft)">Pilih menu, masukkan nama & opsi, lalu tekan PESAN</p>
+                </div>
+
+                <div class="mb-3">
+                    <label class="small fw-bold mb-1" style="color:var(--ink-soft);text-transform:uppercase;letter-spacing:.04em;font-size:11px">Nama Pemesan</label>
+                    <input type="text" id="input-nama-mob" class="form-control rounded-3" placeholder="Nama kamu..." style="background:var(--surface);border:1px solid var(--border-color);">
+                </div>
+
+                <div class="mb-3 row g-2">
+                    <div class="col-6">
+                        <label class="small fw-bold mb-1" style="color:var(--ink-soft);text-transform:uppercase;font-size:11px">Pilihan Sambal</label>
+                        <select id="select-sambal-mob" class="form-select rounded-3" style="background:var(--surface);border:1px solid var(--border-color);font-size:13px;color:var(--ink)">
+                            <option value="Sambal Bawang">Sambal Bawang</option>
+                            <option value="Sambal Geprek">Sambal Geprek</option>
+                            <option value="Sambal Ijo">Sambal Ijo</option>
+                            <option value="Tanpa Sambal">Tanpa Sambal</option>
+                        </select>
+                    </div>
+                    <div class="col-6">
+                        <label class="small fw-bold mb-1" style="color:var(--ink-soft);text-transform:uppercase;font-size:11px">Opsi Penyajian</label>
+                        <select id="select-bungkus-mob" class="form-select rounded-3" style="background:var(--surface);border:1px solid var(--border-color);font-size:13px;color:var(--ink)">
+                            <option value="Makan di sini">Makan di Sini</option>
+                            <option value="Bungkus">Bungkus</option>
+                        </select>
+                    </div>
+                </div>
+
+                <div id="loading-menu-mob" class="text-center py-5" style="color:var(--ink-soft)">
+                    <div class="spinner-border spinner-border-sm" style="color:var(--accent)"></div>
+                    <p class="small mt-2 mb-0">Memuat menu…</p>
+                </div>
+                <div class="row g-3 d-none" id="menu-grid-mob"></div>
+
+                <div class="bottom-bar">
+                    <div class="d-flex align-items-center justify-content-between">
+                        <div>
+                            <span class="d-block" style="font-size:11px;color:var(--ink-soft)">Total Pesanan</span>
+                            <span class="fw-bold" style="font-size:20px;color:var(--ink);font-family:'Sora',sans-serif" id="total-display-mob">Rp 0</span>
+                        </div>
+                        <div class="text-end">
+                            <span class="d-block mb-1" style="font-size:12px;color:var(--ink-soft)" id="qty-display-mob">0 item</span>
+                            <button class="btn-cta" id="btn-pesan-mob" onclick="submitOrder('mob')" disabled>
+                                <i class="bi bi-bag-check"></i>PESAN
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="page buyer-body" id="page-antrian-buyer">
+                <div class="bg-white p-3 rounded-4 mb-3 d-flex justify-content-between align-items-center" style="border:1px solid var(--border-color)">
+                    <div>
+                        <span class="d-block" style="font-size:11px;color:var(--ink-soft)">Pesanan atas nama</span>
+                        <div class="fw-bold" style="color:var(--ink);font-size:16px" id="my-nama-display">—</div>
+                    </div>
+                    <div class="rounded-circle d-flex align-items-center justify-content-center fw-bold" id="my-antrian-num"
+                         style="width:48px;height:48px;background:var(--surface);border:2px solid var(--border-color);font-family:'Sora',sans-serif;font-size:18px;color:var(--ink)">—</div>
+                </div>
+                <div id="my-order-status" class="mb-3"></div>
+                <div class="d-flex gap-2 mb-3 align-items-center">
+                    <span class="stat-pill">🔥 Dimasak: <strong id="stat-dimasak">0</strong></span>
+                    <span class="stat-pill">✓ Siap: <strong id="stat-siap">0</strong></span>
+                    <div class="ms-auto poll-indicator"><span class="dot-live"></span> Live</div>
+                </div>
+                <div class="d-flex flex-column gap-2" id="queue-list-buyer"></div>
+                <div class="bottom-bar">
+                    <button class="btn-cta w-100" onclick="showPage('menu')">
+                        <i class="bi bi-plus-lg"></i>Pesan Lagi
+                    </button>
+                </div>
+            </div>
+
+        </div>
+
+        <div class="buyer-desktop-layout d-none d-md-grid">
+
+            <div class="buyer-left">
+                <ul class="nav nav-pills mb-4" id="desktop-tabs">
+                    <li class="nav-item">
+                        <button class="nav-link active" id="dt-menu" onclick="desktopTab('menu')" style="font-family:'Sora',sans-serif;font-weight:600">Menu</button>
+                    </li>
+                    <li class="nav-item">
+                        <button class="nav-link" id="dt-antrian" onclick="desktopTab('antrian')" style="font-family:'Sora',sans-serif;font-weight:600">
+                            Antrian Live <span class="dot-live ms-1"></span>
+                        </button>
+                    </li>
+                </ul>
+
+                <div id="dt-pane-menu">
+                    <div id="loading-menu-desk" class="text-center py-5" style="color:var(--ink-soft)">
+                        <div class="spinner-border spinner-border-sm" style="color:var(--accent)"></div>
+                        <p class="small mt-2 mb-0">Memuat menu…</p>
+                    </div>
+                    <div class="row g-3 d-none menu-cols" id="menu-grid-desk"></div>
+                </div>
+
+                <div id="dt-pane-antrian" style="display:none">
+                    <div class="d-flex gap-2 mb-3 align-items-center">
+                        <span class="stat-pill">🔥 Dimasak: <strong id="stat-dimasak-desk">0</strong></span>
+                        <span class="stat-pill">✓ Siap: <strong id="stat-siap-desk">0</strong></span>
+                        <div class="ms-auto poll-indicator"><span class="dot-live"></span> Live update setiap 3 detik</div>
+                    </div>
+                    <div class="d-flex flex-column gap-2" id="queue-list-desk"></div>
+                </div>
+            </div>
+
+            <div class="buyer-right" id="right-panel">
+
+                <div id="rp-order" class="desktop-order-panel">
+                    <div class="order-summary-title">🛒 Ringkasan Pesanan</div>
+
+                    <div class="mb-3">
+                        <div class="panel-label">Nama Pemesan</div>
+                        <input type="text" id="input-nama-desk" class="form-control rounded-3" placeholder="Nama kamu..." style="background:var(--surface);border:1px solid var(--border-color);">
+                    </div>
+
+                    <div class="mb-3 row g-2">
+                        <div class="col-6">
+                            <div class="panel-label">Pilihan Sambal</div>
+                            <select id="select-sambal-desk" class="form-select rounded-3" style="background:var(--surface);border:1px solid var(--border-color);font-size:13px;color:var(--ink)">
+                                <option value="Sambal Bawang">Sambal Bawang</option>
+                                <option value="Sambal Geprek">Sambal Geprek</option>
+                                <option value="Sambal Ijo">Sambal Ijo</option>
+                                <option value="Tanpa Sambal">Tanpa Sambal</option>
+                            </select>
+                        </div>
+                        <div class="col-6">
+                            <div class="panel-label">Opsi Penyajian</div>
+                            <select id="select-bungkus-desk" class="form-select rounded-3" style="background:var(--surface);border:1px solid var(--border-color);font-size:13px;color:var(--ink)">
+                                <option value="Makan di sini">Makan di Sini</option>
+                                <option value="Bungkus">Bungkus</option>
+                            </select>
+                        </div>
+                    </div>
+
+                    <div class="panel-label">Item Dipilih</div>
+                    <div class="order-items-scroll" id="order-items-desk">
+                        <div class="empty-cart">
+                            <div class="icon">🍽️</div>
+                            <span>Belum ada item dipilih</span>
+                        </div>
+                    </div>
+
+                    <div class="order-total-row">
+                        <span style="color:var(--ink-soft)">Total</span>
+                        <span style="color:var(--accent);font-family:'Sora',sans-serif" id="total-display-desk">Rp 0</span>
+                    </div>
+                    <div class="text-end mt-1 mb-3" style="font-size:12px;color:var(--ink-soft)" id="qty-display-desk">0 item</div>
+
+                    <button class="btn-cta w-100 justify-content-center" id="btn-pesan-desk" onclick="submitOrder('desk')" disabled style="padding:12px">
+                        <i class="bi bi-bag-check"></i>PESAN SEKARANG
+                    </button>
+                </div>
+
+            </div>
+        </div>
+    </div>
+    <script src="app.js"></script>
+</body>
+</html>
